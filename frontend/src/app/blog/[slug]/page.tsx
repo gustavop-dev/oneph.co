@@ -37,7 +37,7 @@ export default async function PostPage({ params }: { params: Params }) {
       <p className="mt-4 text-lg text-gray-600">{post.excerpt}</p>
       <div
         className="prose prose-gray mt-8 max-w-none"
-        dangerouslySetInnerHTML={{ __html: post.content }}
+        dangerouslySetInnerHTML={{ __html: post.content ?? "" }}
       />
     </article>
   );

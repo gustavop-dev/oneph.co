@@ -19,16 +19,24 @@ interface PaginatedResponse<T> {
 }
 
 export async function getPosts(): Promise<Post[]> {
-  const res = await fetch(`${API_URL}/posts/`, { next: { revalidate: 60 } });
-  if (!res.ok) return [];
-  const data: PaginatedResponse<Post> = await res.json();
-  return data.results;
+  try {
+    const res = await fetch(`${API_URL}/posts/`, { next: { revalidate: 60 } });
+    if (!res.ok) return [];
+    const data: PaginatedResponse<Post> = await res.json();
+    return data.results;
+  } catch {
+    return [];
+  }
 }
 
 export async function getPost(slug: string): Promise<Post | null> {
-  const res = await fetch(`${API_URL}/posts/${slug}/`, {
-    next: { revalidate: 60 },
-  });
-  if (!res.ok) return null;
-  return res.json();
+  try {
+    const res = await fetch(`${API_URL}/posts/${slug}/`, {
+      next: { revalidate: 60 },
+    });
+    if (!res.ok) return null;
+    return res.json();
+  } catch {
+    return null;
+  }
 }
